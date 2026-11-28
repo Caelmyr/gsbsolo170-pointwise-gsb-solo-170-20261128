@@ -5,7 +5,11 @@ import numpy as np
 from .colour import luminance_from_frame
 from .cover import share
 from .spatial import image_points, read_polygon
-from .values import InputError, integer, rounded, sequence, value_range
+from .values import InputError, integer, member, rounded, sequence, value_range
+
+
+PURPOSES = ("detector-codes", "contact-proof")
+RELATION_POLARITY = {"same": "film-negative", "inverted": "contact-positive"}
 
 
 def match_native(frame, guide):
@@ -82,15 +86,61 @@ def repeat_report(frame, points, scope, include_codes):
 
 def reference_ledger(frame, options):
     points,radius,scope=mark_geometry(frame,options)
+    purpose=member(options.get("purpose","detector-codes"),PURPOSES,"Reference purpose")
     report,arrays=repeat_report(frame,points,scope,True)
     report["title"]="Negative reference ledger"
+    report["purpose"]=purpose
     report["guidance"]={
         "grid":list(frame.shape),"scale_mm":frame.metadata.mm_per_pixel,
         "orientation":frame.metadata.orientation,"points":points,"radius_px":radius,
+        "purpose":purpose,
         "reference_rgb":[row["original_rgb"] for row in report["reference_marks"]],
     }
     report["legend"]="Stores two fixed negative reference marks and their measured detector values."
     return report,arrays
+
+
+def saved_witness_codes(saved):
+    rows=sequence(saved.get("reference_rgb"),"Saved original witness codes",2,2)
+    result=[]
+    for row in rows:
+        if row is None:
+            result.append(None)
+            continue
+        channels=sequence(row,"Saved original witness code",3,3)
+        result.append([integer(channel,"Saved original witness code",0,255) for channel in channels])
+    return result
+
+
+def witness_relation(original,current):
+    if original is None or current is None:
+        return "unmeasured"
+    if all(a==b for a,b in zip(original,current,strict=True)):
+        return "same"
+    if all(a==255-b for a,b in zip(original,current,strict=True)):
+        return "inverted"
+    return "different"
+
+
+def witness_decision(purpose,kind,relations):
+    if "unmeasured" in relations:
+        return {"usable":False,
+                "reason":"One of the two saved witness positions is unmeasured in the original photo or in this repeat, so the pair cannot be confirmed."}
+    if purpose=="detector-codes":
+        if all(relation=="same" for relation in relations):
+            return {"usable":True,
+                    "reason":"Both saved witness positions repeat the original detector codes on every RGB channel."}
+        return {"usable":False,
+                "reason":"The current detector codes at the two saved witness positions do not all equal the saved original codes."}
+    if len(set(relations))!=1 or relations[0] not in RELATION_POLARITY:
+        return {"usable":False,
+                "reason":"The two witness positions must share one relation: either both keep the original codes or both use the 255-complement."}
+    expected=RELATION_POLARITY[relations[0]]
+    if kind!=expected:
+        return {"usable":False,
+                "reason":f"The measured {relations[0]} witness relation requires a {expected} capture, but this repeat is recorded as {kind}."}
+    return {"usable":True,
+            "reason":f"Both saved witness positions keep one {relations[0]} code relation, matching the recorded {kind} polarity."}
 
 
 def contact_repeat(frame, options):
@@ -100,6 +150,22 @@ def contact_repeat(frame, options):
     points,_,scope=mark_geometry(frame,saved if saved is not None else options)
     report,arrays=repeat_report(frame,points,scope,False)
     report["title"]="Contact proof repeat"
+    if saved is None:
+        return report,arrays
+    purpose=member(saved.get("purpose","detector-codes"),PURPOSES,"Saved reference purpose")
+    originals=saved_witness_codes(saved)
+    checks=[]
+    relations=[]
+    for tag,(x,y),original in zip(("toe","shoulder"),points,originals,strict=True):
+        current=frame.rgb[y,x].tolist() if bool(frame.valid[y,x]) else None
+        relation=witness_relation(original,current)
+        relations.append(relation)
+        checks.append({"reference":tag,"x":x,"y":y,"original_rgb":original,
+                       "repeat_rgb":current,"relation":relation})
+    report["purpose"]=purpose
+    report["witness_check"]=checks
+    report["decision"]=witness_decision(purpose,frame.metadata.specimen_kind,relations)
+    report["legend"]="Checks the two saved witness positions on the aligned repeat and keeps the original window statistics."
     return report,arrays
 
 

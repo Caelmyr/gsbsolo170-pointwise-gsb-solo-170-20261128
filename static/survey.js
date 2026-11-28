@@ -17,6 +17,8 @@ const labels = {
   footprint_px:"Search footprint (px)", minimum_pixels:"Minimum pixels", reference_area_mm2:"Known area (mm²)",
   magenta_floor:"Copper tone colour cue", cyan_floor:"Cyan contrast", threshold_margin:"Cue ambiguity",
   minimum_clearance_mm:"Minimum image margin (mm)", maximum_blue_trace_cue:"Maximum blue trace cue",
+  purpose:"Reference purpose", relation:"Code relation", original_rgb:"Original RGB", repeat_rgb:"Repeat RGB",
+  witness_check:"Witness check",
 };
 const palettes = {
   relief:"linear-gradient(90deg,#1a2632,#315856,#769071,#d2bd83,#fcf0ca)",
@@ -262,7 +264,7 @@ async function listSpots() {
 }
 function configureField(key, initial) {
   const label = make("label", itemLabel(key), "field");
-  const options = {descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"], palette:Object.keys(palettes)};
+  const options = {descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"], palette:Object.keys(palettes), purpose:["detector-codes","contact-proof"]};
   const entry = options[key] ? make("select") : make("input");
   if (options[key]) entry.append(...options[key].map(value => option(value,value)));
   if (typeof initial === "number") {
@@ -352,7 +354,7 @@ function configureControlPatches(example) {
 
 const savedInput = {
   "contact-repeat": {source:"negative-ledger", parameter:"negative_finding", label:"Saved negative reference",
-    readout:guide => "toe " + guide.points[0].join(", ") + " · shoulder " + guide.points[1].join(", ")},
+    readout:guide => (guide.purpose === "contact-proof" ? "contact proof" : "detector codes") + " · toe " + guide.points[0].join(", ") + " · shoulder " + guide.points[1].join(", ")},
   "density-repeat": {source:"density-ledger", parameter:"density_finding", label:"Saved density window",
     readout:guide => "film window " + guide.bounds_xyxy.join(", ")},
 };
@@ -561,6 +563,18 @@ function updateEvidenceLinks() {
   element("download-plate").href = resURL(id,"plate.png") + "?" + settings(selected);
   element("download-grid").href = resURL(id,"grid.csv");
   element("download-table").href = resURL(id,"table.csv") + "?" + settings({name:element("table-choice").value});
+  const link = element("saved-download");
+  const purpose = state.active.operation === "contact-repeat" ? state.active.report.purpose : null;
+  const confirmed = state.active.review.decision?.status === "verified";
+  const captureId = state.active.captures[0];
+  if (confirmed && purpose && captureId) {
+    link.textContent = purpose === "contact-proof" ? "Download contact proof" : "Download detector photo";
+    link.href = purpose === "contact-proof" ? capURL(captureId,"view.png") + "?view=contact" : capURL(captureId,"data/photo.png");
+    link.hidden = false;
+  } else {
+    link.hidden = true;
+    link.removeAttribute("href");
+  }
 }
 async function review(status) {
   const data = state.active;

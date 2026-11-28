@@ -32,7 +32,7 @@ class Operation:
 
 TOOLS = OrderedDict([
     ("negative-ledger", Operation("Negative reference ledger", "Contact strips", 1, 1, "line", contact.reference_ledger,
-                                  {"radius_px":3}, "selection", "8-bit tone excursion")),
+                                  {"radius_px":3,"purpose":"detector-codes"}, "selection", "8-bit tone excursion")),
     ("contact-repeat", Operation("Contact proof repeat", "Contact strips", 1, 1, "line", contact.contact_repeat,
                                   {"radius_px":3}, "selection", "8-bit tone excursion")),
     ("film-row", Operation("Negative strip original row", "Contact strips", 1, 1, "line", contact.original_row,
