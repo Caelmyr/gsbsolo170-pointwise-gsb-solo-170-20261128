@@ -14,6 +14,7 @@ from .demo import TRAINING_LABEL, TRAINING_SOURCE, survey_frames
 from .export import capture_uploads, encoded_csv, fields_for, graphic, grid_csv
 from .frame import Scene, from_upload
 from .fieldreport import field_sheets
+from .headinstall import list_sheets, load_sheet, save_sheet
 from .intake import commit_capture_batch, example_manifest, stage_capture_batch
 from .restore import create_restored_survey, receipt
 from .survey_index import GROUPS, REVIEW_OPTIONS, event_timeline, search_saved
@@ -323,6 +324,22 @@ def create_app(data_root=None):
         store.find_workspace(workspace_id)
         result = search_saved(store, workspace_id, request.args)
         return jsonify(result | {"groups": GROUPS, "review_options": REVIEW_OPTIONS})
+
+    @app.post("/api/workspaces/<workspace_id>/head-install")
+    def head_install_save(workspace_id):
+        data = payload()
+        capture_id = text_value(data.get("capture_id"), "Source capture", 64)
+        handle = save_sheet(store, workspace_id, capture_id, data.get("sheet", data))
+        return jsonify(handle.public()), 201
+
+    @app.get("/api/workspaces/<workspace_id>/head-install")
+    def head_install_list(workspace_id):
+        return jsonify(sheets=[item.public() for item in list_sheets(store, workspace_id)])
+
+    @app.get("/api/head-install/<sheet_id>")
+    def head_install_read(sheet_id):
+        handle, record = load_sheet(store, sheet_id)
+        return jsonify(handle.public() | {"record": record})
 
     @app.post("/api/exchange/restore")
     def exchange_restore():

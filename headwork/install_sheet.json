@@ -1,0 +1,1099 @@
+{
+  "meta": {
+    "detected_perforations": {
+      "bottom_x_centres": [
+        39.5,
+        65.0,
+        93.0,
+        121.0,
+        149.0,
+        177.0,
+        205.0,
+        233.0,
+        261.0,
+        289.0,
+        317.0,
+        345.0,
+        373.0,
+        401.0,
+        426.5
+      ],
+      "bottom_y_centre": 245,
+      "top_x_centres": [
+        39.5,
+        65.0,
+        93.0,
+        121.0,
+        149.0,
+        177.0,
+        205.0,
+        233.0,
+        261.0,
+        289.0,
+        317.0,
+        345.0,
+        373.0,
+        401.0,
+        426.5
+      ],
+      "top_y_centre": 43
+    },
+    "hole_evaluations": [
+      {
+        "feasible": true,
+        "green_by_frame_by_gate": [
+          [
+            {
+              "gate_shift": -8,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 215,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 203,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 203,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 137,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 188,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 151,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 157,
+              "supported": true
+            }
+          ]
+        ],
+        "hole": {
+          "drill": false,
+          "dx": 0,
+          "dy": 0,
+          "hole_id": "M-A",
+          "line": "main"
+        },
+        "lamp_high_frames": [
+          0
+        ],
+        "lamp_low_frames": [
+          1,
+          2
+        ],
+        "margin_green": 12,
+        "threshold": 209.0
+      },
+      {
+        "feasible": true,
+        "green_by_frame_by_gate": [
+          [
+            {
+              "gate_shift": -8,
+              "green": 133,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 142,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 151,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 157,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 165,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 174,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 179,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 186,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 190,
+              "supported": true
+            }
+          ]
+        ],
+        "hole": {
+          "drill": false,
+          "dx": -30,
+          "dy": 11,
+          "hole_id": "M-B",
+          "line": "main"
+        },
+        "lamp_high_frames": [
+          1,
+          2
+        ],
+        "lamp_low_frames": [
+          0
+        ],
+        "margin_green": 6,
+        "threshold": 154.0
+      },
+      {
+        "feasible": true,
+        "green_by_frame_by_gate": [
+          [
+            {
+              "gate_shift": -8,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 217,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 202,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 202,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 202,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 188,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 189,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 188,
+              "supported": true
+            }
+          ]
+        ],
+        "hole": {
+          "drill": true,
+          "dx": 15,
+          "dy": -11,
+          "hole_id": "M-C",
+          "line": "main"
+        },
+        "lamp_high_frames": [
+          0
+        ],
+        "lamp_low_frames": [
+          1,
+          2
+        ],
+        "margin_green": 14,
+        "threshold": 209.0
+      },
+      {
+        "feasible": true,
+        "green_by_frame_by_gate": [
+          [
+            {
+              "gate_shift": -8,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 216,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 201,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 203,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 202,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 188,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 188,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 147,
+              "supported": true
+            }
+          ]
+        ],
+        "hole": {
+          "drill": true,
+          "dx": 0,
+          "dy": -11,
+          "hole_id": "M-D",
+          "line": "main"
+        },
+        "lamp_high_frames": [
+          0,
+          1
+        ],
+        "lamp_low_frames": [
+          2
+        ],
+        "margin_green": 13,
+        "threshold": 194.5
+      },
+      {
+        "feasible": true,
+        "green_by_frame_by_gate": [
+          [
+            {
+              "gate_shift": -8,
+              "green": 148,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 156,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 165,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 171,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 182,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 190,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 194,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 201,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 205,
+              "supported": true
+            }
+          ]
+        ],
+        "hole": {
+          "drill": false,
+          "dx": -45,
+          "dy": 11,
+          "hole_id": "S-A",
+          "line": "sub"
+        },
+        "lamp_high_frames": [
+          1,
+          2
+        ],
+        "lamp_low_frames": [
+          0
+        ],
+        "margin_green": 6,
+        "threshold": 168.0
+      },
+      {
+        "feasible": true,
+        "green_by_frame_by_gate": [
+          [
+            {
+              "gate_shift": -8,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 215,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 203,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 203,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 137,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 188,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 151,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 157,
+              "supported": true
+            }
+          ]
+        ],
+        "hole": {
+          "drill": false,
+          "dx": 0,
+          "dy": 0,
+          "hole_id": "S-B",
+          "line": "sub"
+        },
+        "lamp_high_frames": [
+          0
+        ],
+        "lamp_low_frames": [
+          1,
+          2
+        ],
+        "margin_green": 12,
+        "threshold": 209.0
+      },
+      {
+        "feasible": true,
+        "green_by_frame_by_gate": [
+          [
+            {
+              "gate_shift": -8,
+              "green": 136,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 138,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 142,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 145,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 75,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 76,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 167,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 177,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 186,
+              "supported": true
+            }
+          ]
+        ],
+        "hole": {
+          "drill": true,
+          "dx": 45,
+          "dy": -11,
+          "hole_id": "S-C",
+          "line": "sub"
+        },
+        "lamp_high_frames": [
+          2
+        ],
+        "lamp_low_frames": [
+          0,
+          1
+        ],
+        "margin_green": 22,
+        "threshold": 156.0
+      },
+      {
+        "feasible": true,
+        "green_by_frame_by_gate": [
+          [
+            {
+              "gate_shift": -8,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 216,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 216,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 201,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 203,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 202,
+              "supported": true
+            }
+          ],
+          [
+            {
+              "gate_shift": -8,
+              "green": 188,
+              "supported": true
+            },
+            {
+              "gate_shift": 0,
+              "green": 188,
+              "supported": true
+            },
+            {
+              "gate_shift": 8,
+              "green": 147,
+              "supported": true
+            }
+          ]
+        ],
+        "hole": {
+          "drill": true,
+          "dx": 0,
+          "dy": -11,
+          "hole_id": "S-D",
+          "line": "sub"
+        },
+        "lamp_high_frames": [
+          0,
+          1
+        ],
+        "lamp_low_frames": [
+          2
+        ],
+        "margin_green": 13,
+        "threshold": 194.5
+      }
+    ],
+    "reference": "/tmp/analyze/n6_original.npy"
+  },
+  "plan": {
+    "collisions": {},
+    "drill_count": 1,
+    "key_survives_sub_loss": true,
+    "main": {
+      "feasible": true,
+      "high_frames": [
+        0
+      ],
+      "hole": {
+        "drill": false,
+        "dx": 0,
+        "dy": 0,
+        "hole_id": "M-A",
+        "line": "main"
+      },
+      "levels_by_frame": [
+        [
+          216,
+          216,
+          215
+        ],
+        [
+          203,
+          203,
+          137
+        ],
+        [
+          188,
+          151,
+          157
+        ]
+      ],
+      "low_frames": [
+        1,
+        2
+      ],
+      "margin": 12,
+      "threshold": 209.0
+    },
+    "patterns": [
+      [
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "ranking_trace": [
+      {
+        "drills": 1,
+        "key_main_only": true,
+        "main": "M-A",
+        "rank": [
+          -3,
+          1,
+          0,
+          -12
+        ],
+        "recognised": [
+          0,
+          1,
+          2
+        ],
+        "sub": "S-C",
+        "worst_margin": 12
+      },
+      {
+        "drills": 1,
+        "key_main_only": true,
+        "main": "M-A",
+        "rank": [
+          -3,
+          1,
+          0,
+          -12
+        ],
+        "recognised": [
+          0,
+          1,
+          2
+        ],
+        "sub": "S-D",
+        "worst_margin": 12
+      },
+      {
+        "drills": 1,
+        "key_main_only": true,
+        "main": "M-B",
+        "rank": [
+          -3,
+          1,
+          0,
+          -6
+        ],
+        "recognised": [
+          0,
+          1,
+          2
+        ],
+        "sub": "S-C",
+        "worst_margin": 6
+      },
+      {
+        "drills": 1,
+        "key_main_only": true,
+        "main": "M-B",
+        "rank": [
+          -3,
+          1,
+          0,
+          -6
+        ],
+        "recognised": [
+          0,
+          1,
+          2
+        ],
+        "sub": "S-D",
+        "worst_margin": 6
+      },
+      {
+        "drills": 1,
+        "key_main_only": false,
+        "main": "M-D",
+        "rank": [
+          -3,
+          1,
+          1,
+          -12
+        ],
+        "recognised": [
+          0,
+          1,
+          2
+        ],
+        "sub": "S-B",
+        "worst_margin": 12
+      },
+      {
+        "drills": 1,
+        "key_main_only": false,
+        "main": "M-D",
+        "rank": [
+          -3,
+          1,
+          1,
+          -6
+        ],
+        "recognised": [
+          0,
+          1,
+          2
+        ],
+        "sub": "S-A",
+        "worst_margin": 6
+      },
+      {
+        "drills": 2,
+        "key_main_only": true,
+        "main": "M-C",
+        "rank": [
+          -3,
+          2,
+          0,
+          -14
+        ],
+        "recognised": [
+          0,
+          1,
+          2
+        ],
+        "sub": "S-C",
+        "worst_margin": 14
+      },
+      {
+        "drills": 2,
+        "key_main_only": true,
+        "main": "M-C",
+        "rank": [
+          -3,
+          2,
+          0,
+          -13
+        ],
+        "recognised": [
+          0,
+          1,
+          2
+        ],
+        "sub": "S-D",
+        "worst_margin": 13
+      },
+      {
+        "drills": 0,
+        "key_main_only": true,
+        "main": "M-A",
+        "rank": [
+          -1,
+          0,
+          0,
+          -12
+        ],
+        "recognised": [
+          0
+        ],
+        "sub": "S-B",
+        "worst_margin": 12
+      },
+      {
+        "drills": 0,
+        "key_main_only": true,
+        "main": "M-A",
+        "rank": [
+          -1,
+          0,
+          0,
+          -6
+        ],
+        "recognised": [
+          0
+        ],
+        "sub": "S-A",
+        "worst_margin": 6
+      },
+      {
+        "drills": 0,
+        "key_main_only": true,
+        "main": "M-B",
+        "rank": [
+          -1,
+          0,
+          0,
+          -6
+        ],
+        "recognised": [
+          0
+        ],
+        "sub": "S-A",
+        "worst_margin": 6
+      },
+      {
+        "drills": 0,
+        "key_main_only": true,
+        "main": "M-B",
+        "rank": [
+          -1,
+          0,
+          0,
+          -6
+        ],
+        "recognised": [
+          0
+        ],
+        "sub": "S-B",
+        "worst_margin": 6
+      },
+      {
+        "drills": 1,
+        "key_main_only": true,
+        "main": "M-C",
+        "rank": [
+          -1,
+          1,
+          0,
+          -12
+        ],
+        "recognised": [
+          0
+        ],
+        "sub": "S-B",
+        "worst_margin": 12
+      },
+      {
+        "drills": 1,
+        "key_main_only": true,
+        "main": "M-C",
+        "rank": [
+          -1,
+          1,
+          0,
+          -6
+        ],
+        "recognised": [
+          0
+        ],
+        "sub": "S-A",
+        "worst_margin": 6
+      },
+      {
+        "drills": 2,
+        "key_main_only": false,
+        "main": "M-D",
+        "rank": [
+          -1,
+          2,
+          1,
+          -13
+        ],
+        "recognised": [
+          2
+        ],
+        "sub": "S-C",
+        "worst_margin": 13
+      },
+      {
+        "drills": 2,
+        "key_main_only": false,
+        "main": "M-D",
+        "rank": [
+          -1,
+          2,
+          1,
+          -13
+        ],
+        "recognised": [
+          2
+        ],
+        "sub": "S-D",
+        "worst_margin": 13
+      }
+    ],
+    "recognised_frames": [
+      0,
+      1,
+      2
+    ],
+    "sub": {
+      "feasible": true,
+      "high_frames": [
+        2
+      ],
+      "hole": {
+        "drill": true,
+        "dx": 45,
+        "dy": -11,
+        "hole_id": "S-C",
+        "line": "sub"
+      },
+      "levels_by_frame": [
+        [
+          136,
+          138,
+          142
+        ],
+        [
+          145,
+          75,
+          76
+        ],
+        [
+          167,
+          177,
+          186
+        ]
+      ],
+      "low_frames": [
+        0,
+        1
+      ],
+      "margin": 22,
+      "threshold": 156.0
+    }
+  },
+  "scenario": {
+    "frame_anchors": [
+      [
+        101,
+        146
+      ],
+      [
+        230,
+        146
+      ],
+      [
+        358,
+        146
+      ]
+    ],
+    "frame_boxes": [
+      [
+        46,
+        73,
+        156,
+        218
+      ],
+      [
+        175,
+        73,
+        285,
+        218
+      ],
+      [
+        303,
+        73,
+        413,
+        218
+      ]
+    ],
+    "gate_shifts": [
+      -8,
+      0,
+      8
+    ],
+    "holes": [
+      {
+        "drill": false,
+        "dx": 0,
+        "dy": 0,
+        "hole_id": "M-A",
+        "line": "main"
+      },
+      {
+        "drill": false,
+        "dx": -30,
+        "dy": 11,
+        "hole_id": "M-B",
+        "line": "main"
+      },
+      {
+        "drill": true,
+        "dx": 15,
+        "dy": -11,
+        "hole_id": "M-C",
+        "line": "main"
+      },
+      {
+        "drill": true,
+        "dx": 0,
+        "dy": -11,
+        "hole_id": "M-D",
+        "line": "main"
+      },
+      {
+        "drill": false,
+        "dx": -45,
+        "dy": 11,
+        "hole_id": "S-A",
+        "line": "sub"
+      },
+      {
+        "drill": false,
+        "dx": 0,
+        "dy": 0,
+        "hole_id": "S-B",
+        "line": "sub"
+      },
+      {
+        "drill": true,
+        "dx": 45,
+        "dy": -11,
+        "hole_id": "S-C",
+        "line": "sub"
+      },
+      {
+        "drill": true,
+        "dx": 0,
+        "dy": -11,
+        "hole_id": "S-D",
+        "line": "sub"
+      }
+    ],
+    "key_frame": 0,
+    "name": "N-6 loop projector"
+  },
+  "schema": "silverstrip-head-install-v1"
+}
