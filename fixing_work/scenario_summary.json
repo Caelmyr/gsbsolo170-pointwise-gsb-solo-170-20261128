@@ -1,0 +1,260 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "steps": {
+    "trial_order": {
+      "result_id": "587892db44af4b7695dda28b289ddde9",
+      "H0": 0.798490184732109,
+      "V0": 0.7985427168876764,
+      "k": 0.34480800970383835,
+      "k_band": [
+        0.332763,
+        0.357038
+      ],
+      "adopted_minutes": 4.0,
+      "chosen_commitment": "archive_H",
+      "lost_use": "The display use (image density V >= 0.64 for presentation) is lost; the strip is admitted to the research archive only.",
+      "guarantees": [
+        {
+          "actual_window_minutes": [
+            3.5,
+            4.5
+          ],
+          "commitment": "display_V",
+          "envelope_worst_value": 0.357761,
+          "guaranteed_envelope": false,
+          "guaranteed_nominal": false,
+          "margin_envelope": -0.28224,
+          "margin_nominal": -0.27241,
+          "nominal_crossing_time_min": 1.2837,
+          "nominal_worst_value": 0.367591,
+          "order_minutes": 4.0,
+          "requirement": "V >= 0.64",
+          "target": 0.64
+        },
+        {
+          "actual_window_minutes": [
+            3.5,
+            4.5
+          ],
+          "commitment": "archive_H",
+          "envelope_worst_value": 0.246873,
+          "guaranteed_envelope": true,
+          "guaranteed_nominal": true,
+          "margin_envelope": 0.00313,
+          "margin_nominal": 0.01114,
+          "nominal_crossing_time_min": 3.3679,
+          "nominal_worst_value": 0.238864,
+          "order_minutes": 4.0,
+          "requirement": "H <= 0.25",
+          "target": 0.25
+        }
+      ]
+    },
+    "verify_return_141": {
+      "result_id": "68bb303a80024b98bd9a93151ce7e861",
+      "review": "verified",
+      "statistics": {
+        "C_code_difference": -0.034,
+        "H_conservative_upper": 0.228378,
+        "H_return": 0.223144,
+        "S_code_difference": 0.011,
+        "V_conservative_lower": 0.41601,
+        "V_return": 0.421878,
+        "adopted_order_minutes": 4.0,
+        "branch_time_H": 3.6974,
+        "branch_time_V": 3.701,
+        "challenge_flash_proven": true,
+        "commitment": "archive_H",
+        "commitment_met": true,
+        "display_goal_met_on_return": false,
+        "flash_blank": false,
+        "flash_rgb_max_diff": 0,
+        "flash_rgb_observed": [
+          211,
+          146,
+          38
+        ],
+        "flash_rgb_standard": [
+          211,
+          146,
+          38
+        ],
+        "order_no": "FX-SB170-20-01",
+        "order_window_high": 4.5,
+        "order_window_low": 3.5,
+        "overall": "verify",
+        "pillars_passed": 4,
+        "recorded_actual_minutes": 3.7,
+        "return_C_code": 172.0,
+        "return_S_code": 141.0,
+        "return_U_code": 215.0,
+        "shared_H0": 0.79849,
+        "shared_V0": 0.798543,
+        "shared_k": 0.344808,
+        "strip_match": true,
+        "strip_rgb_archived": [
+          46,
+          40,
+          34
+        ],
+        "strip_rgb_max_diff": 0,
+        "strip_rgb_observed": [
+          46,
+          40,
+          34
+        ],
+        "time_window_ok": true
+      },
+      "pillars": [
+        {
+          "evidence": "All three gray cells have original support and codes in 1..254.",
+          "name": "Original U/C/S cells on the stored return photo",
+          "passed": true,
+          "pillar": "original"
+        },
+        {
+          "evidence": "Flash signature at (102,49) reads RGB [211, 146, 38] vs standard [211, 146, 38] (max channel diff 0, blank=False); strip number at (24,49) reads RGB [46, 40, 34] vs archived [46, 40, 34] (max channel diff 0).",
+          "name": "Actual standard challenge flash witnessed in situ",
+          "passed": true,
+          "pillar": "challenge"
+        },
+        {
+          "evidence": "Recorded actual t=3.7 min within order window [3.5, 4.5]; code residuals C=-0.034, S=0.011 (half-code limit 0.5); branch times H=3.6974, V=3.701.",
+          "name": "One shared H0,V0,k explains every return reading at one exit time",
+          "passed": true,
+          "pillar": "joint"
+        },
+        {
+          "evidence": "Order FX-SB170-20-01 adopted H <= 0.25 at 4 min and recorded the lost use; return check: met=True.",
+          "name": "The originally adopted commitment is met by this return",
+          "passed": true,
+          "pillar": "commitment"
+        }
+      ]
+    },
+    "verify_return_148": {
+      "result_id": "2065945b5f124763b55be59d64157d90",
+      "review": "retake",
+      "decision": {
+        "reason": "Empirical inconsistency (the saved triple cannot explain all return codes at one exit time (C residual -0.034, S residual 7.011; branch times H=3.6974, V=4.4087)). Return the strip for retake (退).",
+        "status": "reject",
+        "usable": false
+      },
+      "statistics": {
+        "C_code_difference": -0.034,
+        "H_conservative_upper": 0.228378,
+        "H_return": 0.223144,
+        "S_code_difference": 7.011,
+        "V_conservative_lower": 0.367725,
+        "V_return": 0.373426,
+        "adopted_order_minutes": 4.0,
+        "branch_time_H": 3.6974,
+        "branch_time_V": 4.4087,
+        "challenge_flash_proven": true,
+        "commitment": "archive_H",
+        "commitment_met": true,
+        "display_goal_met_on_return": false,
+        "flash_blank": false,
+        "flash_rgb_max_diff": 0,
+        "flash_rgb_observed": [
+          211,
+          146,
+          38
+        ],
+        "flash_rgb_standard": [
+          211,
+          146,
+          38
+        ],
+        "order_no": "FX-SB170-20-01",
+        "order_window_high": 4.5,
+        "order_window_low": 3.5,
+        "overall": "reject",
+        "pillars_passed": 3,
+        "recorded_actual_minutes": 3.7,
+        "return_C_code": 172.0,
+        "return_S_code": 148.0,
+        "return_U_code": 215.0,
+        "shared_H0": 0.79849,
+        "shared_V0": 0.798543,
+        "shared_k": 0.344808,
+        "strip_match": true,
+        "strip_rgb_archived": [
+          46,
+          40,
+          34
+        ],
+        "strip_rgb_max_diff": 0,
+        "strip_rgb_observed": [
+          46,
+          40,
+          34
+        ],
+        "time_window_ok": true
+      }
+    },
+    "verify_blank_sign": {
+      "result_id": "62b5a61805634ed8b359b838711214cf",
+      "review": "retake",
+      "decision": {
+        "reason": "Empirical inconsistency (the flash signature is blank and does not prove the challenge flash). Return the strip for retake (退).",
+        "status": "reject",
+        "usable": false
+      }
+    },
+    "pending_support": {
+      "result_id": "cda1b84c60dc4cb6aca9e2fdfecbcbed",
+      "review": null,
+      "decision": {
+        "reason": "Required original gray cells are missing reads or outside codes 1..254 for S; the finding stays 待补 until the cells are re-read.",
+        "status": "pending",
+        "usable": false
+      }
+    },
+    "pending_range": {
+      "result_id": "e1dffa11a4ce47fe8b213eaa24776496",
+      "review": null,
+      "decision": {
+        "reason": "Required original gray cells are missing reads or outside codes 1..254 for S; the finding stays 待补 until the cells are re-read.",
+        "status": "pending",
+        "usable": false
+      }
+    },
+    "density_frame_reuse": {
+      "ledger_result_id": "484b0b34b0e64417b19560e82847bbd9",
+      "repeat_result_id": "e1b4d2480a5146799ae5d244db53a5b3",
+      "bounds_xyxy": [
+        14,
+        22,
+        72,
+        34
+      ],
+      "ledger_statistics": {
+        "dense_native_pixels": 162,
+        "density_coverage": 1.0,
+        "expected_density_pixels": 767,
+        "mean_density": 0.181253,
+        "median_density": 0.008347,
+        "positive_native_pixels": 767
+      },
+      "repeat_statistics": {
+        "dense_native_pixels": 162,
+        "density_coverage": 1.0,
+        "expected_density_pixels": 767,
+        "mean_density": 0.139146,
+        "median_density": 0.008347,
+        "positive_native_pixels": 767
+      }
+    }
+  },
+  "workspace_id": "b74736c3b7424d1a8a23976c55f775e6",
+  "captures": {
+    "zero": "b8d35fc4a4b84c85ac05ed41a09186cc",
+    "trial": "f92c8cb6b33e43048604329d9d4749d9",
+    "return141": "4137c33a5a2a428dbe683d14a5e3c01e",
+    "return148": "3133624d39ac41a9974156d1cedffb36",
+    "blank": "97d57728936f4f529b4a38ac79f65ad8",
+    "pending_support": "0badfa91b58b40ce937d90cab61970f5",
+    "pending_range": "4c14dc34b0554ce3aa99aa00e7062749"
+  }
+}

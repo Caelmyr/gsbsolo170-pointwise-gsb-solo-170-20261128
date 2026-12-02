@@ -1,0 +1,23 @@
+PASS - trial basis is jointly complete 
+PASS - joint H0/V0 near ln(220/99)=0.798508 | H0=0.79849 V0=0.798543
+PASS - single joint k ~= 0.3448/min | k=0.344808
+PASS - k and its support lie in verified 0.20..0.55 
+PASS - zero+trial codes explained within half a code | max residual 0.0058
+PASS - adopted order time is 4.0 min 
+PASS - adopted commitment is archive H<=0.25 
+PASS - archive H commitment guaranteed over [3.5,4.5] actual window with code tolerance | worst H=0.246873
+PASS - both goals cannot be guaranteed together 
+PASS - lost display use is documented 
+PASS - 215/172/141 return verifies | All four evidence pillars pass: original cells, actual challenge signature, single-time joint explanation with the saved
+PASS - all four evidence pillars pass 
+PASS - return densities H=0.22314 V=0.42188 | H=0.223144 V=0.421878
+PASS - strip RGB matches archived read (46,40,34) 
+PASS - flash sign matches standard RGB (211,146,38) 
+PASS - shared triple explains return codes at t=3.7 within half code | C d=-0.034 S d=0.011 tH=3.6974 tV=3.701
+PASS - archive commitment met; display goal correctly recorded as lost 
+PASS - S=148 variant rejected (no single exit time) | Empirical inconsistency (the saved triple cannot explain all return codes at one exit time (C residual -0.034, S residual 7.011; branch times H=3.6974, V=4.4087
+PASS - blank flash signature does not prove the challenge 
+PASS - missing S support stays pending 
+PASS - S code 255 outside 1..254 stays pending 
+
+FIXING BATH CONTRACT CHECKS PASSED

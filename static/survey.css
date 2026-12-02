@@ -124,3 +124,5 @@ dialog label{display:block;margin:9px 0}
 #control-patches{margin:9px 0;display:grid;gap:7px}
 .control-patch-fields{display:grid;gap:5px;grid-template-columns:1fr;min-width:0}
 .control-patch-fields > :is(button,select,input){width:100%}
+.fixing-demo-button{width:100%;margin-top:9px;font-size:11px;padding:7px 8px;border-color:#b08a6e;background:#f6ece2;color:#6d4433;font-weight:600}
+.fixing-demo-button:hover:not(:disabled){background:#f0ddcb;border-color:#8a5144}

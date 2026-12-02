@@ -17,6 +17,22 @@ const labels = {
   footprint_px:"Search footprint (px)", minimum_pixels:"Minimum pixels", reference_area_mm2:"Known area (mm²)",
   magenta_floor:"Copper tone colour cue", cyan_floor:"Cyan contrast", threshold_margin:"Cue ambiguity",
   minimum_clearance_mm:"Minimum image margin (mm)", maximum_blue_trace_cue:"Maximum blue trace cue",
+  order_no:"Fixing order number (定影单)", batch:"Same-batch strip number",
+  test_minutes:"Trial bath practical minutes", order_minutes:"Formal order minutes",
+  commitment:"Adopted commitment", cell_radius_px:"Gray-cell sample radius (px)",
+  mark_radius_px:"Witness-mark sample radius (px)", colour_tolerance:"RGB match tolerance (per channel)",
+  time_tolerance_min:"Branch-time consistency tolerance (min)", standard_flash_rgb:"Standard flash signature RGB",
+};
+const ROLE_MARKS = {
+  cells: ["U", "C", "S"],
+  fixmarks: ["U", "C", "S", "strip_number", "flash_signature"],
+};
+const ROLE_TITLES = {
+  U: "U · shielded challenge-flash background",
+  C: "C · standard challenge-flash cell",
+  S: "S · unchallenged image step",
+  strip_number: "same-batch strip number",
+  flash_signature: "challenge-flash evidence signature",
 };
 const palettes = {
   relief:"linear-gradient(90deg,#1a2632,#315856,#769071,#d2bd83,#fcf0ca)",
@@ -216,6 +232,21 @@ function drawOverlay() {
     context.arc(x,y,Math.max(2,canvas.width / 200),0,2*Math.PI);
     context.fill();
   }
+  const roles = ROLE_MARKS[op()?.drawing];
+  if (roles) {
+    context.font = "bold " + Math.max(7, Math.round(canvas.width / 16)) + "px sans-serif";
+    context.textBaseline = "bottom";
+    coords.forEach(([x,y], index) => {
+      const role = roles[index];
+      if (!role) return;
+      const label = role === "strip_number" ? "No" : role === "flash_signature" ? "Flash" : role;
+      context.lineWidth = Math.max(1.5, canvas.width / 220);
+      context.strokeStyle = "rgba(20,28,24,0.9)";
+      context.fillStyle = "#f4ffd8";
+      context.strokeText(label, x + 3, y - 3);
+      context.fillText(label, x + 3, y - 3);
+    });
+  }
 }
 function pointer(event) {
   const bounds = element("overlay").getBoundingClientRect();
@@ -230,11 +261,24 @@ async function pick(event) {
   const mark = pointer(event);
   if (!mark || !item) return;
   state.pixel = mark;
+  const roles = ROLE_MARKS[op()?.drawing];
   if (op().drawing !== "none") {
-    if ((op().drawing === "pair" && state.points.length === 2) || op().drawing === "point") state.points = [];
-    if (state.points.length < 24) state.points.push(mark);
+    if (roles) {
+      if (state.points.length >= roles.length) state.points = [];
+      state.points.push(mark);
+    } else if ((op().drawing === "pair" && state.points.length === 2) || op().drawing === "point") {
+      state.points = [];
+      if (state.points.length < 24) state.points.push(mark);
+    } else if (state.points.length < 24) {
+      state.points.push(mark);
+    }
     element("clear-marks").disabled = !state.points.length;
-    element("marks-status").textContent = state.points.length + (state.points.length === 1 ? " mark" : " marks");
+    if (roles) {
+      const nextRole = roles[Math.min(state.points.length - 1, roles.length - 1)];
+      element("marks-status").textContent = state.points.length + "/" + roles.length + " · " + ROLE_TITLES[nextRole];
+    } else {
+      element("marks-status").textContent = state.points.length + (state.points.length === 1 ? " mark" : " marks");
+    }
     drawOverlay();
   }
   const observed = await fetchJSON(capURL(item.id,"read") + "?" + settings({x:mark[0],y:mark[1]}));
@@ -290,6 +334,8 @@ function updateFields() {
     "density-ledger":"Mark opposite corners of a film transmission window.",
     "density-repeat":"Choose a saved transmission window or mark new corners.",
     "film-row":"Mark both ends of an original strip row.",
+    "fixing-trial":"Click the three gray cells in order U (shielded flash background), C (standard challenge flash), S (unchallenged image step). Teaching card defaults: row 28, columns 22 / 43 / 65.",
+    "fixing-verify":"Choose the saved fixing order, then click five marks in order U, C, S, same-batch strip number (24,49) and challenge-flash signature (102,49).",
   }[operation()] || instructions[tool.drawing];
   element("parameter-fields").replaceChildren(...Object.entries(tool.defaults).map(([field, value]) => configureField(field,value)));
   element("advanced").value = "";
@@ -304,6 +350,11 @@ function updateFields() {
     "density-ledger":{points:[[57,267],[378,281]]},
     "density-repeat":{points:[[57,267],[378,281]]},
     "film-row":{points:[[51,106],[398,106]]},
+    "fixing-trial":{cell_points:{U:[22,28],C:[43,28],S:[65,28]},
+                    witness_points:{strip_number:[24,49],flash_signature:[102,49]}},
+    "fixing-verify":{mark_points:{U:[22,28],C:[43,28],S:[65,28],
+                                  strip_number:[24,49],flash_signature:[102,49]},
+                     actual_minutes:3.7},
   };
   element("advanced").placeholder = JSON.stringify(examples[operation()] || {});
   configureControlPatches(state.current?.measurement.synthetic && examples[operation()]);
@@ -351,10 +402,14 @@ function configureControlPatches(example) {
 }
 
 const savedInput = {
-  "contact-repeat": {source:"negative-ledger", parameter:"negative_finding", label:"Saved negative reference",
+  "contact-repeat": {source:"negative-ledger", parameter:"negative_finding", reportKey:"guidance", label:"Saved negative reference",
     readout:guide => "toe " + guide.points[0].join(", ") + " · shoulder " + guide.points[1].join(", ")},
-  "density-repeat": {source:"density-ledger", parameter:"density_finding", label:"Saved density window",
+  "density-repeat": {source:"density-ledger", parameter:"density_finding", reportKey:"guidance", label:"Saved density window",
     readout:guide => "film window " + guide.bounds_xyxy.join(", ")},
+  "fixing-verify": {source:"fixing-trial", parameter:"fixing_order", reportKey:"order",
+    label:"Saved fixing order (定影单)",
+    readout:order => (order.order_no || "order") + " · order " + (order.decision?.adopted_minutes ?? "?") +
+      " min · " + (order.decision?.chosen_commitment || "") + " · k=" + (order.fit?.k?.toFixed(3) || "?")},
 };
 
 function updateSavedOriginalField() {
@@ -365,9 +420,10 @@ function updateSavedOriginalField() {
   element("saved-original-label").textContent = config.label;
   const select = element("saved-original");
   const previous = select.value;
-  const available = state.results.filter(item => item.operation === config.source && item.report.guidance);
+  const reportKey = config.reportKey || "guidance";
+  const available = state.results.filter(item => item.operation === config.source && item.report[reportKey]);
   select.replaceChildren(option("", "Use the current outline"), ...available.map(item =>
-    option(item.id, item.report.captures[0].name + " · " + config.readout(item.report.guidance))
+    option(item.id, item.report.captures[0].name + " · " + config.readout(item.report[reportKey]))
   ));
   if (available.some(item => item.id === previous)) select.value = previous;
 }
@@ -378,7 +434,8 @@ function useSavedOriginal(params) {
   if (!config || !id) return;
   const item = state.results.find(result => result.id === id && result.operation === config.source);
   const source = state.captures.find(capture => capture.id === item?.captures[0]);
-  const guide = item?.report.guidance;
+  const reportKey = config.reportKey || "guidance";
+  const guide = item?.report[reportKey];
   const current = state.current;
   if (!source || !guide || guide.grid[0] !== current.height || guide.grid[1] !== current.width
       || Math.abs(source.measurement.mm_per_pixel/current.measurement.mm_per_pixel-1) > .005
@@ -386,6 +443,7 @@ function useSavedOriginal(params) {
     throw new Error("Choose a repeat on the same detector grid, pixel spacing and orientation.");
   }
   params[config.parameter] = guide;
+  if (operation() === "fixing-verify") params.fixing_order_id = id;
 }
 
 function inputForMeasurement(save) {
@@ -407,7 +465,18 @@ function inputForMeasurement(save) {
     if (!advanced || typeof advanced !== "object" || Array.isArray(advanced)) throw new Error("Advanced parameters must be a JSON object.");
     Object.assign(params, advanced);
   }
-  if (state.points.length) {
+  if (tool.drawing === "cells" && state.points.length) {
+    if (state.points.length !== 3) throw new Error("Mark U, C and S in order: three gray-cell clicks.");
+    params.cell_points = { U: state.points[0], C: state.points[1], S: state.points[2] };
+  } else if (tool.drawing === "fixmarks" && state.points.length) {
+    if (state.points.length !== 5) {
+      throw new Error("Mark five locations in order: U, C, S, strip number and flash signature.");
+    }
+    params.mark_points = {
+      U: state.points[0], C: state.points[1], S: state.points[2],
+      strip_number: state.points[3], flash_signature: state.points[4],
+    };
+  } else if (state.points.length) {
     if (tool.drawing === "pair" && state.points.length !== 2) throw new Error("Mark two locations on the image.");
     if (tool.drawing === "line" && state.points.length < 2) throw new Error("Mark at least two profile points.");
     if (tool.drawing === "polygon" && state.points.length < 3) throw new Error("Mark at least three polygon vertices.");
@@ -614,6 +683,13 @@ click("open-demo",async () => {
   await listSurveys();
   await loadSurvey(survey.id);
   notice("Demo strip ready.");
+});
+click("open-fixing-demo",async () => {
+  notice("Opening the 144×64 fixing-bath teaching cards…");
+  const survey = await fetchJSON("/api/workspaces/fixing-demo",json({}));
+  await listSurveys();
+  await loadSurvey(survey.id);
+  notice("Fixing card survey ready: zero, 2-minute trial, formal return and check variants.");
 });
 click("new-survey",() => element("survey-dialog").showModal());
 click("upload-capture",() => element("upload-dialog").showModal());

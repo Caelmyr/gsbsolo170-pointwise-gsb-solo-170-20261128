@@ -1,0 +1,16 @@
+survey loaded, capture buttons: 7
+fixing-demo button ok; title: Fixing bath teaching card · SilverStrip 144×64
+trial fields: 4 archive_H
+marks status: 3/3 · S · unchallenged image step
+trial preview title: Fixing bath order FX-SB170-20-01 · zero + 2 min trial
+saved order options: ['Use the current outline', '定影教学卡0 · 初照零时 U220 C99 S99 · FX-SB170-20-01 · order 4 min · archive_H · k=0.345']
+advanced loaded: {   "mark_points": {     "U": [       22,       28     ],     "C": [       43,       28     ],     "S": [       65,     
+verify preview title: Fixing bath return verification · FX-SB170-20-01 · t=3.7 min
+finding buttons: ['Film transmission density ledger', 'Film transmission density repeat', 'Fixing bath return verification · FX-SB170-20-01 · t=3.7 min · retake', 'Fixing bath order FX-SB170-20-01 · zero + 2 min trial', 'Fixing bath return verification · FX-SB170-20-01 · t=3.7 min · retake', 'Fixing bath return verification · FX-SB170-20-01 · t=3.7 min · verifie', 'Fixing bath return verification · FX-SB170-20-01 · t=3.7 min', 'Fixing bath return verification · FX-SB170-20-01 · t=3.7 min']
+eligible box: This saved finding has enough original evidence to be accepted.
+history: verified · GSB-170-20 · 12/2/2026, 07:49:19 · Four pillars evidenced on the stored 144x64 card: exact U/C/S reads at row 28 cols 22/43/65; strip RGB matches archived (46,40,34); flash sign reads stand
+verify button disabled: False
+reproduce notice: The rerun matches the saved report and all measurement planes.
+page errors: []
+console errors: []
+PLAYWRIGHT UI SMOKE OK

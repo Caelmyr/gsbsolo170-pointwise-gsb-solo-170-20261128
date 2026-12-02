@@ -1,0 +1,59 @@
+PASS - fixing workspace exists | b74736c3b7424d1a8a23976c55f775e6
+PASS - seven teaching-card captures | 7
+PASS - 定影教学卡0 pixel (row 28, col 22) | got (220, 220, 220) want 220
+PASS - 定影教学卡0 pixel (row 28, col 43) | got (99, 99, 99) want 99
+PASS - 定影教学卡0 pixel (row 28, col 65) | got (99, 99, 99) want 99
+PASS - 定影教学卡0 pixel (row 49, col 24) | got (46, 40, 34) want (46, 40, 34)
+PASS - 定影教学卡0 pixel (row 49, col 102) | got (211, 146, 38) want (211, 146, 38)
+PASS - 定影教学卡1 pixel (row 28, col 22) | got (206, 206, 206) want 206
+PASS - 定影教学卡1 pixel (row 28, col 43) | got (138, 138, 138) want 138
+PASS - 定影教学卡1 pixel (row 28, col 65) | got (117, 117, 117) want 117
+PASS - 定影教学卡1 pixel (row 49, col 24) | got (46, 40, 34) want (46, 40, 34)
+PASS - 定影教学卡1 pixel (row 49, col 102) | got (211, 146, 38) want (211, 146, 38)
+PASS - 定影教学卡2 pixel (row 28, col 22) | got (215, 215, 215) want 215
+PASS - 定影教学卡2 pixel (row 28, col 43) | got (172, 172, 172) want 172
+PASS - 定影教学卡2 pixel (row 28, col 65) | got (141, 141, 141) want 141
+PASS - 定影教学卡2 pixel (row 49, col 24) | got (46, 40, 34) want (46, 40, 34)
+PASS - 定影教学卡2 pixel (row 49, col 102) | got (211, 146, 38) want (211, 146, 38)
+PASS - 定影教学卡3 pixel (row 28, col 22) | got (215, 215, 215) want 215
+PASS - 定影教学卡3 pixel (row 28, col 43) | got (172, 172, 172) want 172
+PASS - 定影教学卡3 pixel (row 28, col 65) | got (148, 148, 148) want 148
+PASS - 定影教学卡4 pixel (row 49, col 102) | got (246, 243, 234) want (246, 243, 234)
+PASS - 定影教学卡6 pixel (row 28, col 65) | got (255, 255, 255) want 255
+PASS - card 5 S cell center has no support mask 
+
+results: [('density-ledger', '484b0b34', 'unreviewed'), ('density-repeat', 'e1b4d248', 'unreviewed'), ('fixing-verify', '2065945b', 'retake'), ('fixing-trial', '587892db', 'unreviewed'), ('fixing-verify', '62b5a618', 'retake'), ('fixing-verify', '68bb303a', 'verified'), ('fixing-verify', 'cda1b84c', 'unreviewed'), ('fixing-verify', 'e1dffa11', 'unreviewed')]
+PASS - five verify findings (141/148/blank/2 pending) | 5
+PASS - trial report carries saved order 
+PASS - joint triple near H0=V0=0.7985 k=0.3448 | H0=0.79849 V0=0.79854 k=0.34481
+PASS - k inside verified bath range 0.20-0.55 
+PASS - adopted order time 4.0 min 
+PASS - adopted commitment archive H<=0.25 
+PASS - lost display use documented 
+PASS - archive commitment guaranteed across +-0.5 window 
+PASS - trial order saved 
+PASS - correct 141 return is Verify finding | GSB-170-20
+PASS - 141 four pillars pass 
+PASS - 141 H=ln(215/172)=0.2231 
+PASS - 141 V=ln(215/141)=0.4219 
+PASS - 148 variant recorded retake 
+PASS - 148 variant empirically rejected 
+PASS - blank signature recorded retake 
+PASS - two pending findings left unreviewed 
+PASS - old density frame saved 
+PASS - density repeat reopened the saved frame on the trial card 
+PASS - verified finding eligible 
+PASS - non-verifiable finding blocked: fixing-verify 2065945b | Empirical inconsistency (the saved triple cannot explain all return codes at one
+PASS - non-verifiable finding blocked: fixing-verify 62b5a618 | Empirical inconsistency (the flash signature is blank and does not prove the cha
+PASS - non-verifiable finding blocked: fixing-verify cda1b84c | Required original gray cells are missing reads or outside codes 1..254 for S; th
+PASS - non-verifiable finding blocked: fixing-verify e1dffa11 | Required original gray cells are missing reads or outside codes 1..254 for S; th
+PASS - reproduce matches saved density-ledger 484b0b34 | report_match=True planes=[('main', True), ('selection', True), ('support', True), ('uncertain', True)]
+PASS - reproduce matches saved density-repeat e1b4d248 | report_match=True planes=[('main', True), ('selection', True), ('support', True), ('uncertain', True)]
+PASS - reproduce matches saved fixing-verify 2065945b | report_match=True planes=[('main', True), ('selection', True), ('support', True), ('uncertain', True)]
+PASS - reproduce matches saved fixing-trial 587892db | report_match=True planes=[('main', True), ('selection', True), ('support', True), ('uncertain', True)]
+PASS - reproduce matches saved fixing-verify 62b5a618 | report_match=True planes=[('main', True), ('selection', True), ('support', True), ('uncertain', True)]
+PASS - reproduce matches saved fixing-verify 68bb303a | report_match=True planes=[('main', True), ('selection', True), ('support', True), ('uncertain', True)]
+PASS - reproduce matches saved fixing-verify cda1b84c | report_match=True planes=[('main', True), ('selection', True), ('support', True), ('uncertain', True)]
+PASS - reproduce matches saved fixing-verify e1dffa11 | report_match=True planes=[('main', True), ('selection', True), ('support', True), ('uncertain', True)]
+
+ALL ACCEPTANCE CHECKS PASSED

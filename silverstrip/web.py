@@ -11,6 +11,7 @@ from werkzeug.exceptions import RequestEntityTooLarge
 
 from .archive import create_exchange, public_check, verify_exchange
 from .demo import TRAINING_LABEL, TRAINING_SOURCE, survey_frames
+from .fixing_cards import FIXING_LABEL, FIXING_SOURCE, fixing_frames
 from .export import capture_uploads, encoded_csv, fields_for, graphic, grid_csv
 from .frame import Scene, from_upload
 from .fieldreport import field_sheets
@@ -122,6 +123,15 @@ def create_app(data_root=None):
     @app.post("/api/workspaces/demo")
     def demo():
         workspace = store.create_demo(TRAINING_SOURCE, TRAINING_LABEL, "Synthetic film negative, contact proof and density wedge", survey_frames())
+        return jsonify(workspace)
+
+    @app.post("/api/workspaces/fixing-demo")
+    def fixing_demo():
+        workspace = store.create_demo(
+            FIXING_SOURCE, FIXING_LABEL,
+            "144×64 fixing-bath teaching cards: zero, 2-minute trial, formal return and check variants",
+            fixing_frames(),
+        )
         return jsonify(workspace)
 
     @app.get("/api/workspaces/<workspace_id>")

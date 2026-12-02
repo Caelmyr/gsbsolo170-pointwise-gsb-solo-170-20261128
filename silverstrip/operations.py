@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import colour, colour_change, cover, contours, inlets, lineaments, contact, film_density, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects
+from . import colour, colour_change, cover, contours, inlets, lineaments, contact, film_density, fixing, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects
 from .store import hash_data, json_text
 from .values import InputError, mapping, record_id, sequence
 
@@ -49,6 +49,16 @@ TOOLS = OrderedDict([
                             {"cell_px":12}, "selection", "Lab lightness")),
     ("density-pair", Operation("Paired film density difference", "Density", 2, 2, "polygon", film_density.paired_density,
                                 {"clear_light":.80,"density_minimum":.35}, "selection", "relative optical density")),
+    ("fixing-trial", Operation("Fixing bath order · zero + trial", "Density", 2, 2, "cells", fixing.fixing_trial,
+                                {"order_no":"FX-SB170-20-01","batch":"SB-170-20","test_minutes":2,
+                                 "order_minutes":4.0,"commitment":"archive_H","cell_radius_px":2,
+                                 "mark_radius_px":2,"colour_tolerance":10,
+                                 "standard_flash_rgb":"211,146,38"}, "selection", "ln density · minutes")),
+    ("fixing-verify", Operation("Fixing bath return · joint verification", "Density", 1, 1, "fixmarks",
+                                 fixing.fixing_verify,
+                                 {"actual_minutes":3.7,"cell_radius_px":2,"mark_radius_px":2,
+                                  "colour_tolerance":10,"time_tolerance_min":0.25,
+                                  "standard_flash_rgb":"211,146,38"}, "selection", "ln density · minutes")),
     ("transect", Operation("Cross-boundary profile", "Inspection scan", 1, 1, "line", transects.transect,
                           {"spacing_mm": .012, "half_width_mm": .024, "blue_trace_threshold": .02, "min_change": .019}, "edge", "relative cue")),
     ("boundary-compare", Operation("Compare boundary transects", "Inspection scan", 2, 2, "line", transects.boundary_difference,

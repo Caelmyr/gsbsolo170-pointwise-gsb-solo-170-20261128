@@ -1,0 +1,21 @@
+ * Serving Flask app 'web'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [02/Dec/2026 07:49:16] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "POST /api/workspaces/fixing-demo HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "GET /api/workspaces/b74736c3b7424d1a8a23976c55f775e6 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "[35m[1mPOST /api/workspaces/b74736c3b7424d1a8a23976c55f775e6/measure HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "[35m[1mPOST /api/workspaces/b74736c3b7424d1a8a23976c55f775e6/measure HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "[35m[1mPOST /api/results/68bb303a80024b98bd9a93151ce7e861/review HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "[35m[1mPOST /api/workspaces/b74736c3b7424d1a8a23976c55f775e6/measure HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "[35m[1mPOST /api/results/2065945b5f124763b55be59d64157d90/review HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "[35m[1mPOST /api/workspaces/b74736c3b7424d1a8a23976c55f775e6/measure HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "[35m[1mPOST /api/results/62b5a61805634ed8b359b838711214cf/review HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:19] "[35m[1mPOST /api/workspaces/b74736c3b7424d1a8a23976c55f775e6/measure HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:20] "[35m[1mPOST /api/workspaces/b74736c3b7424d1a8a23976c55f775e6/measure HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:20] "[35m[1mPOST /api/workspaces/b74736c3b7424d1a8a23976c55f775e6/measure HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:49:20] "[35m[1mPOST /api/workspaces/b74736c3b7424d1a8a23976c55f775e6/measure HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 07:50:41] "GET /health HTTP/1.1" 200 -
